@@ -1,0 +1,51 @@
+## Vercel Web Analytics Installation
+
+Successfully installed and configured Vercel Web Analytics for the Expense Tracker React application.
+
+### Changes Made
+
+**1. Installed Dependencies:**
+- Added `@vercel/analytics` package (v2.0.1) to the project dependencies
+- Used `npm install @vercel/analytics --legacy-peer-deps` to resolve peer dependency conflicts with the existing Create React App setup
+
+**2. Modified Files:**
+
+**frontend/package.json**
+- Added `"@vercel/analytics": "^2.0.1"` to dependencies
+
+**frontend/package-lock.json**
+- Updated lock file with new dependency tree for @vercel/analytics and its sub-dependencies
+
+**frontend/src/App.js**
+- Imported the Analytics component: `import { Analytics } from '@vercel/analytics/react';`
+- Added `<Analytics />` component to the App component's JSX return statement
+- The Analytics component is placed after the Routes component to ensure it's rendered on all pages
+
+### Implementation Details
+
+Following the official Vercel Analytics documentation (fetched from https://vercel.com/docs/analytics/quickstart), I implemented the React-specific integration:
+
+1. For React applications using Create React App, the documentation specifies to import from `'@vercel/analytics/react'`
+2. The Analytics component was added to the main App component to ensure it tracks all page views across the application
+3. The component is self-contained and requires no additional configuration - it will automatically start tracking when deployed to Vercel
+
+### Build Verification
+
+- ✅ Production build completed successfully with `npm run build`
+- ✅ Build output shows the Analytics component is properly bundled
+- ✅ No new errors or critical warnings introduced by the changes
+- ✅ Application structure and existing functionality preserved
+
+### Next Steps
+
+Once deployed to Vercel:
+1. Enable Web Analytics in the Vercel dashboard under the Analytics section
+2. Analytics data will start appearing in the dashboard after users visit the deployed application
+3. Verify tracking by checking browser Network tab for requests to `/_vercel/insights/*`
+
+### Notes
+
+- The Analytics component is framework-agnostic and will automatically collect page view data
+- Used `--legacy-peer-deps` flag during installation to handle peer dependency conflicts between Create React App's TypeScript version (4.9.5) and the optional SvelteKit peer dependency in @vercel/analytics
+- This approach is safe and recommended for Create React App projects with existing dependency constraints
+- The lock file has been properly updated to maintain consistent dependency resolution across environments
